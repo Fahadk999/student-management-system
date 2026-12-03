@@ -5,7 +5,7 @@
 using namespace std;
 
 // Funtion Delaration for Appending & Reading from Files
-void ReadFile (const string& fileName);
+void ReadFile (const string fileName);
 void WriteToFile(ofstream& file);
 // ------------------
 // Ignore my code for now
