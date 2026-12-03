@@ -5,7 +5,7 @@
 using namespace std;
 
 // Funtion Delaration for Appending & Reading from Files
-void ReadFile (string fileName);
+void ReadFile (const string fileName);
 void WriteToFile(ofstream& file);
 // ------------------
 // Ignore my code for now
@@ -26,7 +26,11 @@ int main () {
 
     
     // -----------
-    file.close() // File close
+    // File testing
+    WriteToFile(file);
+    file.flush();
+    ReadFile(fileName);
+    file.close(); // File close
     return 0;
 }
 
@@ -35,18 +39,19 @@ int main () {
 
 
 // File Appending & Reading Functions
-void ReadFile (string fileName) {
+void ReadFile (const string& fileName) {
     ifstream file(fileName);
     string line;
-    while (getline(cin, line)) {
+    while (getline(file, line)) {
         cout << line << '\n';
     }
 }
 void WriteToFile(ofstream& file) {
     string line;
-    cout << "Enter Line to append to file below.\nLine: ";
-    while (getline(cin, line)) {
-        file << line;
+    cout << "Enter Line to append to file below, Type (exit) when done.\nLine: ";
+    while (true) {
+        if (!getline(cin, line) || line == "exit") break;
+        file << line << '\n';
     }
 }
 // ------------------
