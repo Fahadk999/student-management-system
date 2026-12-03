@@ -26,7 +26,7 @@ int main () {
 
     
     // -----------
-    file.close() // File close
+    file.close(); // File close
     return 0;
 }
 
