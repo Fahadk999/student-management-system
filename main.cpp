@@ -16,9 +16,9 @@ void WriteToFile(ofstream& file);
 
 
 int main () {
-    // File related variable & classes
-    string fileName = "students.txt"; 
-    ofstream file(fileName, ios::app); // Append mode
+    // File related variable & classes -> ** Uncomment below code to test file functinos **
+    // string fileName = "students.txt"; 
+    // ofstream file(fileName, ios::app); // Append mode
     // ------------------
     
     // You can also write code here...
