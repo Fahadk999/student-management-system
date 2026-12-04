@@ -26,11 +26,11 @@ int main () {
 
     
     // -----------
-    // File testing
-    WriteToFile(file);
-    file.flush();
-    ReadFile(fileName);
-    file.close(); // File close
+    // File testing -> ** Uncomment below code to test file fucntions **
+    //WriteToFile(file);
+    //file.flush();
+    //ReadFile(fileName);
+    //file.close(); // File close
     return 0;
 }
 
@@ -52,6 +52,24 @@ void WriteToFile(ofstream& file) {
     while (true) {
         if (!getline(cin, line) || line == "exit") break;
         file << line << '\n';
+    }
+}
+// String Striping Fucntions
+#include <cstring>
+const std::string text = "Fahad Khan|20|33|44|55|";
+void StripString () { // change name later...
+    std::string list[5];
+    int index = 0;
+    std::string temp = "";
+    for (int i = 0; i < text.size(); i++) {
+        if (text[i] == '|') {
+            list[index++] = temp; // add to list
+            temp = ""; // reset string
+        }
+        else temp.push_back(text[i]); // append to string here
+    }
+    for (int i = 0; i < 5; i++) {
+        std::cout << list[i] << '\n';     
     }
 }
 // ------------------
